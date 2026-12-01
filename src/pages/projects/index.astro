@@ -1,8 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Previews from '../../components/Previews.astro';
+import ProjectList from '../../components/ProjectList.astro';
 ---
 
 <Layout title="Projects">
-  <Previews hint="Select a project." />
+  <h1 class="title">Projects</h1>
+  <ProjectList />
 </Layout>
+
+<style>
+  .title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+</style>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Contact">
+  <h1 class="page-title">Contact</h1>
   <dl class="rows">
     <dt>Email</dt>
     <dd><a href="mailto:al5072@columbia.edu">al5072@columbia.edu</a></dd>
@@ -35,5 +36,15 @@ import Layout from '../layouts/Layout.astro';
 
   .rows a:hover {
     color: var(--accent);
+  }
+</style>
+
+<style is:global>
+  .page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
   }
 </style>

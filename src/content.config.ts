@@ -14,8 +14,12 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      // One short line shown under the title.
+      // One short line shown under the title on the project page.
       hook: z.string(),
+      // One factual line for the project list on the home page (falls back to hook).
+      summary: z.string().optional(),
+      // How the cover fits the small list thumbnail: "contain" for renders on white, "cover" for photos.
+      thumbFit: z.enum(['contain', 'cover']).default('contain'),
       // completed   -> listed under Projects
       // in-progress -> listed under Projects with an "in progress" tag
       // part        -> not listed on its own; shown inside a group (see `members`)

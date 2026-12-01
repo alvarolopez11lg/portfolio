@@ -1,6 +1,8 @@
 ---
 title: Bookshelf Speakers
 hook: A two-way bookshelf pair, built from a kit.
+summary: "Assembled a two-way speaker kit: soldered the crossover, then built and finished the cabinets."
+thumbFit: cover
 status: completed
 order: 4
 context: Personal build · June 2025

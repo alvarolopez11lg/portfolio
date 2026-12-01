@@ -1,0 +1,79 @@
+---
+// Slim bar at the top of every page except the home page.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const inSection = (base: string) => path === base || path.startsWith(base + '/');
+const links = [
+  { href: '/', label: 'Projects', active: path === '/' || inSection('/projects') },
+  { href: '/about', label: 'About', active: inSection('/about') },
+  { href: '/contact', label: 'Contact', active: inSection('/contact') },
+];
+---
+
+<header class="topbar">
+  <div class="container bar">
+    <a href="/" class="name">Alvaro Lopez Guerra</a>
+    <nav aria-label="Main" class="nav">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={l.active ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+  }
+
+  .bar {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+  }
+
+  .name {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .nav {
+    display: flex;
+    gap: 28px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .nav a {
+    color: var(--text-2);
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav a:hover {
+    color: var(--ink);
+  }
+
+  .nav a[aria-current='page'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 800px) {
+    .bar {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .nav {
+      gap: 20px;
+    }
+  }
+</style>

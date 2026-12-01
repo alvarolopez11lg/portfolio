@@ -1,19 +1,23 @@
 ---
-// The frame every page sits in: the menu on the left, the content on the right.
+// The frame every page sits in. The home page draws its own layout;
+// every other page gets the slim top bar and a centred content column.
 import { ClientRouter } from 'astro:transitions';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
 import '../styles/global.css';
-import Menu from '../components/Menu.astro';
+import TopBar from '../components/TopBar.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  home?: boolean;
 }
 
 const {
   title,
-  description = 'Alvaro Lopez Guerra, mechanical design engineer. Projects, resume and contact.',
+  home = false,
+  description = 'Alvaro Lopez Guerra, mechanical design engineer. Projects, background and contact.',
 } = Astro.props;
 const fullTitle = title ? `${title} · Alvaro Lopez Guerra` : 'Alvaro Lopez Guerra · Mechanical Design Engineer';
 // The one official address for this page (so www and non-www count as the same page).
@@ -45,11 +49,32 @@ const shareImage = new URL('/og-image.png', Astro.site);
     <ClientRouter />
   </head>
   <body>
-    <div class="site">
-      <Menu />
-      <main class="pane" transition:animate="fade">
+    {
+      home ? (
         <slot />
-      </main>
-    </div>
+      ) : (
+        <>
+          <TopBar />
+          <main class="container page" transition:animate="fade">
+            <slot />
+          </main>
+        </>
+      )
+    }
   </body>
 </html>
+
+<style>
+  .page {
+    padding-top: 48px;
+    padding-bottom: 80px;
+    max-width: 920px;
+  }
+
+  @media (max-width: 800px) {
+    .page {
+      padding-top: 32px;
+      padding-bottom: 56px;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="About">
+  <h1 class="page-title">About</h1>
   <div class="stack">
     <section class="text">
       <p>
@@ -89,5 +90,15 @@ import Layout from '../layouts/Layout.astro';
 
   .rows dd {
     margin: 0;
+  }
+</style>
+
+<style is:global>
+  .page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
   }
 </style>

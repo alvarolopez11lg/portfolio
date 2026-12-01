@@ -1,6 +1,70 @@
 ---
-// Home: intentionally empty. The menu does the talking.
+// Home: profile card on the left, projects on the right. On a phone the card stacks on top.
 import Layout from '../layouts/Layout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getListed } from '../lib/projects';
+
+const count = (await getListed()).length;
 ---
 
-<Layout />
+<Layout home>
+  <div class="container home">
+    <div class="side">
+      <ProfileCard />
+    </div>
+    <main class="main" id="projects">
+      <div class="head">
+        <h2>Projects</h2>
+        <p class="muted">{count} projects</p>
+      </div>
+      <ProjectList />
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .home {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: flex-start;
+    padding-top: 56px;
+    padding-bottom: 80px;
+  }
+
+  .side {
+    flex: 1 1 320px;
+    max-width: 380px;
+  }
+
+  .main {
+    flex: 999 1 560px;
+    min-width: 0;
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 800px) {
+    .home {
+      gap: 40px;
+      padding-top: 24px;
+      padding-bottom: 56px;
+    }
+
+    .side {
+      max-width: none;
+    }
+  }
+</style>

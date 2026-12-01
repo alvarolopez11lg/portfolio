@@ -1,0 +1,147 @@
+---
+// The list of projects: thumbnail, title, where/when, one-line summary, tools.
+// Projects appear in their `order`; hidden ones and parts of a group are left out.
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { getListed } from '../lib/projects';
+
+const list = await getListed();
+const rows = await Promise.all(
+  list.map(async (p) => {
+    let cover = p.data.cover;
+    let alt = p.data.coverAlt ?? p.data.title;
+    // A group page (like EngiWorks) borrows its first member's cover.
+    if (!cover && p.data.members.length > 0) {
+      const first = await getEntry(p.data.members[0]);
+      cover = first?.data.cover;
+      alt = first?.data.coverAlt ?? alt;
+    }
+    return { p, cover, alt };
+  }),
+);
+---
+
+<ul class="list">
+  {
+    rows.map(({ p, cover, alt }) => (
+      <li>
+        <a class="row" href={`/projects/${p.id}`}>
+          <div class:list={['thumb', p.data.thumbFit]}>
+            {cover && <Image src={cover} alt={alt} widths={[240, 480]} sizes="240px" />}
+          </div>
+          <div class="info">
+            <div class="heading">
+              <h3>{p.data.title}</h3>
+              {p.data.status === 'in-progress' && <span class="badge">In progress</span>}
+            </div>
+            <p class="context">{p.data.context}</p>
+            <p class="summary">{p.data.summary ?? p.data.hook}</p>
+            {p.data.tools.length > 0 && <p class="tools">{p.data.tools.slice(0, 4).join(' · ')}</p>}
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .thumb {
+    width: 200px;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    background: var(--thumb);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .thumb.contain :global(img) {
+    object-fit: contain;
+    padding: 10px;
+  }
+
+  .thumb.cover :global(img) {
+    object-fit: cover;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: color 0.15s ease;
+  }
+
+  .row:hover h3 {
+    color: var(--accent);
+  }
+
+  .context {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .summary {
+    margin-top: 4px;
+  }
+
+  .tools {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .thumb {
+      width: 112px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    .tools {
+      display: none;
+    }
+  }
+</style>

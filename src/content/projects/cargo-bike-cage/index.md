@@ -1,8 +1,9 @@
 ---
 title: Cargo Bike Cage
 hook: One cage for any bottle.
+summary: Designed and fabricated a multi-size aluminum bottle cage, waterjet cut and press-brake formed.
 status: completed
-order: 1
+order: 2
 context: Independent project · Summer 2024
 tools: [SolidWorks, 5052 aluminum, CNC waterjet, Press brake]
 cover: ./images/cage-bike.png

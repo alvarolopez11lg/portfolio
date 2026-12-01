@@ -1,8 +1,9 @@
 ---
 title: EngiWorks · CAD Designs
 hook: Three client designs from a summer internship.
+summary: Designed a generator air filter, a junction box and a storage case to client specifications.
 status: completed
-order: 3
+order: 1
 context: EngiWorks, Caguas, PR · Summer 2026
 tools: [SolidWorks, SolidWorks Sheet Metal]
 members: [generator-air-filter, junction-box, storage-case]

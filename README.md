@@ -17,8 +17,9 @@ If a field is missing or misspelled, the build stops and names the file.
 
 ## Other updates
 
-- Resume: replace `public/resume.pdf` (keep the name).
 - About and Contact text: `src/pages/about.astro`, `src/pages/contact.astro`.
+- Home page profile card (education, experience, tools): `src/components/ProfileCard.astro`.
+- The one-line description in the project list: the `summary` field at the top of each project's `index.md`.
 - Colours, font and spacing: `src/styles/global.css`.
 
 ## Run locally

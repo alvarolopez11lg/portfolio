@@ -1,8 +1,9 @@
 ---
 title: Modular Conveyor Lift
 hook: Lifting boxes in and out of a crate from any side.
+summary: Designed and built a winch-driven platform lift that moved its 20 lb target load into and out of a crate.
 status: completed
-order: 2
+order: 3
 context: New York University · Spring 2024
 tools: [SolidWorks, Arduino, Stepper motor, CNC waterjet, Press brake, 3D printing]
 cover: ./images/lift-proto.png

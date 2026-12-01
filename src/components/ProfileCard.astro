@@ -1,0 +1,120 @@
+---
+// The profile card on the left of the home page. Edit the text here.
+---
+
+<aside class="card" aria-label="About Alvaro">
+  <div class="intro">
+    <h1>Alvaro Lopez Guerra</h1>
+    <p class="title">Mechanical Design Engineer</p>
+    <p class="blurb">Design, prototyping and fabrication of mechanical hardware. New York, NY.</p>
+  </div>
+
+  <div class="actions">
+    <a class="button" href="mailto:al5072@columbia.edu">Email</a>
+    <a class="button" href="https://www.linkedin.com/in/alvarolopezg/" rel="noopener">LinkedIn</a>
+  </div>
+
+  <section class="group">
+    <h2 class="eyebrow">Education</h2>
+    <p><strong>Columbia University</strong><br /><span>M.S. Mechanical Engineering · Dec 2027</span></p>
+    <p><strong>New York University</strong><br /><span>B.S. Mechanical Engineering · 2024 · EIT</span></p>
+  </section>
+
+  <section class="group">
+    <h2 class="eyebrow">Experience</h2>
+    <p><strong>EngiWorks</strong><br /><span>Mechanical Engineer Intern · 2026</span></p>
+    <p><strong>Structural Preservation Systems</strong><br /><span>Project Engineer · 2024–26</span></p>
+    <p><strong>Collins Aerospace</strong><br /><span>Project Engineer Intern · 2023</span></p>
+  </section>
+
+  <section class="group">
+    <h2 class="eyebrow">Tools</h2>
+    <p class="tools">SolidWorks · Fusion 360 · ANSYS · CNC waterjet · Sheet metal · 3D printing · Arduino · Python</p>
+  </section>
+
+  <a class="text-link more" href="/about">More about me →</a>
+</aside>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 32px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .title {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .blurb {
+    margin-top: 8px;
+    color: var(--text-2);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    background: var(--bg);
+    font-weight: 600;
+  }
+
+  .button:first-child {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .button:hover {
+    border-color: var(--ink);
+  }
+
+  .button:first-child:hover {
+    background: #000000;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .group span,
+  .tools {
+    color: var(--text-2);
+  }
+
+  .more {
+    font-size: 0.95rem;
+  }
+</style>
