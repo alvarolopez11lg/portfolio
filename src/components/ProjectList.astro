@@ -1,5 +1,5 @@
 ---
-// The list of projects: thumbnail, title, where/when, one-line summary, tools.
+// The list of projects: thumbnail, title, where/when, one-line summary.
 // Projects appear in their `order`; hidden ones and parts of a group are left out.
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
@@ -36,7 +36,6 @@ const rows = await Promise.all(
             </div>
             <p class="context">{p.data.context}</p>
             <p class="summary">{p.data.summary ?? p.data.hook ?? ""}</p>
-            {p.data.tools.length > 0 && <p class="tools">{p.data.tools.slice(0, 4).join(' · ')}</p>}
           </div>
         </a>
       </li>
