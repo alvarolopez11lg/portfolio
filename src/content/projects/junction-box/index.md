@@ -23,4 +23,4 @@ Using SolidWorks Sheet Metal, I partitioned the enclosure into fewer bend-formed
 
 ## Outcome
 
-Designed and fabricated on time, on the client's schedule.
+Cut weld length and fabrication time by forming the enclosure from fewer bent pieces, and delivered on schedule.

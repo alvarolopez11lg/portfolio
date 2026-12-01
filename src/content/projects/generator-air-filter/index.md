@@ -23,4 +23,4 @@ I modeled it in SolidWorks from on-site measurements, with hinged sheet metal fr
 
 ## Outcome
 
-Swing it open, swap the media, latch it shut.
+Designed a hinged retrofit housing that lets operators swap filter media from a forklift.

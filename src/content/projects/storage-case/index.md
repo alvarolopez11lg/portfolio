@@ -21,4 +21,4 @@ I designed the case in SolidWorks, framed it in extrusion and mounted the side p
 
 ## Outcome
 
-Designs delivered quickly and approved by the client.
+Designed an extrusion-framed case with flush panels that the client approved.
