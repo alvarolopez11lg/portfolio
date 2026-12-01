@@ -1,6 +1,5 @@
 ---
 title: Storage Case
-hook: Spool and tool storage framed in aluminum extrusion.
 status: part
 order: 3
 context: Client design
@@ -14,7 +13,7 @@ gallery:
 
 ## Problem
 
-A 3D printing client wanted storage for filament spools and tools, built from extrusion to match the look of their shop.
+A client wanted storage for filament spools and tools, built from extrusion to match the look of their shop.
 
 ## Solution
 

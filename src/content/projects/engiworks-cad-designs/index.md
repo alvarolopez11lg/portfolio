@@ -1,6 +1,5 @@
 ---
 title: EngiWorks · CAD Designs
-hook: Three client designs from a summer internship.
 summary: Designed a generator air filter, a junction box and a storage case to client specifications.
 status: completed
 order: 1

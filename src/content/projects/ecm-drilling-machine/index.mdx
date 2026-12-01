@@ -5,7 +5,7 @@ summary: Designed and assembled a single-axis electrochemical drilling machine f
 thumbFit: cover
 status: in-progress
 order: 0
-note: In progress. The machine is assembled. Wet-run testing starts Monday, November 30, with a flow check first and then voltage raised in steps on aluminum coupons.
+note: In progress. The machine is assembled and the first wet test will happen shortly.
 context: Columbia University, Advanced Manufacturing (MECE E4610) · Fall 2026
 tools: [Fusion 360, ESP32, NEMA 17 stepper, 3D printing]
 cover: ./images/machine-top.jpg
@@ -33,18 +33,13 @@ import cadAssembly from './images/cad-assembly.png';
 
 ## What is ECM?
 
-Electrochemical machining (ECM) is a non-traditional process that removes metal by controlled anodic dissolution rather than by mechanical cutting. The workpiece is the anode (+) and a shaped tool electrode is the cathode (−), separated by a narrow gap through which an electrolytic solution flows. The solution carries the current across the gap: metal at the anode dissolves into ions, while water is reduced to hydrogen at the cathode, so the tool is not consumed. The flow also removes the resulting hydroxide sludge, gas and heat. For an aluminum workpiece:
-
-<Equation
-  label="Electrode reactions (aluminum workpiece, NaCl electrolyte)"
-  tex={String.raw`\begin{aligned} \text{Anode:}\quad & \mathrm{Al} \rightarrow \mathrm{Al^{3+}} + 3e^- \\ \text{Cathode:}\quad & \mathrm{2H_2O} + 2e^- \rightarrow \mathrm{H_2} + \mathrm{2OH^-} \\ \text{In solution:}\quad & \mathrm{Al^{3+}} + \mathrm{3OH^-} \rightarrow \mathrm{Al(OH)_3} \end{aligned}`}
-/>
+Electrochemical machining (ECM) is a non-traditional process that removes metal by controlled anodic dissolution rather than by mechanical cutting. The workpiece is the anode (+) and a shaped tool electrode is the cathode (−), separated by a narrow gap through which an electrolytic solution flows. The solution carries the current across the gap. Metal at the anode dissolves into ions, while water is reduced to hydrogen at the cathode, so the tool is not consumed. The flow also removes the resulting hydroxide sludge, gas and heat.
 
 This process is independent of the hardness, strength and toughness of the material, and the absence of contact leaves no burrs, residual stress or heat-affected zone. Industrial applications include turbine and compressor blades, die sinking, deburring of gears and fuel-system components, electrochemical broaching, and drilling of complex or offset holes.
 
 ## Goal
 
-Design and build a single-axis electrochemical machine that drills holes in aluminum: a 1/8" hole through 1/8" aluminum 6061, built safely around the electrolytic solution, hydrogen gas and a DC power supply. We're a team of three, and I lead the mechanical design.
+Design and build a single-axis electrochemical machine that drills holes in aluminum: a 1/8" hole through 1/8" aluminum 6061, built safely around the electrolytic solution, hydrogen gas and a DC power supply.
 
 <Diagram
   src={cadAssembly}

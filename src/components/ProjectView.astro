@@ -26,7 +26,7 @@ const Heading = nested ? 'h2' : 'h1';
       <Heading class="title">{title}</Heading>
       {status === 'in-progress' && <span class="badge">In progress</span>}
     </div>
-    <p class="hook">{hook}</p>
+    {hook && <p class="hook">{hook}</p>}
     <dl class="facts">
       <div>
         <dt>Context</dt>

@@ -35,7 +35,7 @@ const rows = await Promise.all(
               {p.data.status === 'in-progress' && <span class="badge">In progress</span>}
             </div>
             <p class="context">{p.data.context}</p>
-            <p class="summary">{p.data.summary ?? p.data.hook}</p>
+            <p class="summary">{p.data.summary ?? p.data.hook ?? ""}</p>
             {p.data.tools.length > 0 && <p class="tools">{p.data.tools.slice(0, 4).join(' · ')}</p>}
           </div>
         </a>

@@ -1,6 +1,5 @@
 ---
 title: Junction Box
-hook: Fewer bends, less welding, delivered on time.
 status: part
 order: 2
 context: Client order

@@ -15,7 +15,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       // One short line shown under the title on the project page.
-      hook: z.string(),
+      hook: z.string().optional(),
       // One factual line for the project list on the home page (falls back to hook).
       summary: z.string().optional(),
       // How the cover fits the small list thumbnail: "contain" for renders on white, "cover" for photos.

@@ -1,6 +1,5 @@
 ---
 title: Generator Air Filter
-hook: A housing built around how it gets serviced.
 status: part
 order: 1
 context: Client retrofit
