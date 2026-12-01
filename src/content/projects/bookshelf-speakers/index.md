@@ -27,7 +27,7 @@ I wanted balanced, detailed bookshelf speakers for less than comparable prebuilt
 
 ## Solution
 
-I soldered both crossover circuits point-to-point, then glued and squared the MDF cabinets for a pair of two-way speakers, each with a 5" woofer and a 1" tweeter. To get a clean finish, I filled the seams and fastener holes, sanded the cabinets smooth, and painted them. 
+I soldered both crossover circuits, then glued and squared the MDF cabinets for a pair of two-way speakers, each with a 5" woofer and a 1" tweeter. To get a clean finish, I filled the seams and fastener holes, sanded the cabinets smooth, and painted them. 
 
 ## Outcome
 
