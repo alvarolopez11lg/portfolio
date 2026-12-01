@@ -21,7 +21,7 @@ Boxes needed to move vertically into and out of a crate, and be loaded or unload
 
 ## Solution
 
-A winch-driven platform with an Arduino-controlled stepper motor for accurate positioning. Omniwheels were used to allow for multidirectional loading while maintaining the ability to move boxes forward. We made the parts in-house, with waterjet-cut and press-brake-formed metal and 3D printed pulleys and fittings.
+A winch-driven platform with an Arduino-controlled stepper motor for accurate positioning. The lifting platform used motor-driven omniwheels instead of plain rollers, so boxes could slide on from different directions and still be driven forward. We made the parts in-house, with waterjet-cut and press-brake-formed metal and 3D printed pulleys and fittings.
 
 ## Outcome
 
