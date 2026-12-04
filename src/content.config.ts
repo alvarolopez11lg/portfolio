@@ -32,6 +32,8 @@ const projects = defineCollection({
       order: z.number(),
       // Where and when, e.g. "Independent project · Summer 2024".
       context: z.string(),
+      // Optional teammates, shown in a Team row, e.g. "Bach Thien Nguyen and Tymur Sabirov".
+      team: z.string().optional(),
       tools: z.array(z.string()).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),

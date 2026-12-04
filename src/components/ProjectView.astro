@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { project, nested = false, prev, next } = Astro.props;
-const { title, hook, context, cover, coverAlt, gallery, members, status, note } = project.data;
+const { title, hook, context, team, cover, coverAlt, gallery, members, status, note } = project.data;
 const { Content } = await render(project);
 const parts = (await Promise.all(members.map((m) => getEntry(m)))).filter((p) => p !== undefined);
 const Heading = nested ? 'h2' : 'h1';
@@ -32,6 +32,14 @@ const Heading = nested ? 'h2' : 'h1';
         <dt>Context</dt>
         <dd>{context}</dd>
       </div>
+      {
+        team && (
+          <div>
+            <dt>Team</dt>
+            <dd>{team}</dd>
+          </div>
+        )
+      }
     </dl>
   </header>
 
